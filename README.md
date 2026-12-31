@@ -1,5 +1,9 @@
 # E-Commerce Sales & Delivery Analytics
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://ecommerce-sales-delivery-4exp2cvcqbmhxngikmksup.streamlit.app/)
+
+> **Live Interactive Dashboard:** [ecommerce-sales-delivery-4exp2cvcqbmhxngikmksup.streamlit.app](https://ecommerce-sales-delivery-4exp2cvcqbmhxngikmksup.streamlit.app/)
+
 An end-to-end **Python (`pandas`) • SQL (`DuckDB`) • Machine Learning & NLP • Power BI** analytics project built on the real **Brazilian E-Commerce Public Dataset by Olist** (`99,441` total orders; `96,470` delivered orders; `R$ 13.22M` GMV).
 
 This project goes beyond descriptive dashboards by adding **grain-safe star-schema modeling**, **automated data quality contracts (`11/11 PASS`)**, **exact zero-diff Python ↔ DuckDB SQL ↔ Power BI reconciliation**, **root-cause SLA decomposition (Seller Dispatch vs. Carrier Transit)**, **multilingual NLP review aspect tagging**, a **leakage-free pre-shipment ML late-delivery risk model**, **90-day repeat-purchase impact**, and an interactive **What-If SLA Simulator**.
