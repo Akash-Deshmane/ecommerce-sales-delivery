@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-12-29 12:26:24 UTC",
+  "overall_status": "PASS",
+  "delivered_orders": 96470,
+  "delivered_gmv": 13221498.11,
+  "late_orders_pct": 8.11,
+  "avg_review_score": 4.16,
+  "checks": [
+    {
+      "check": "unique_fact_orders_pk",
+      "status": "PASS",
+      "details": "Zero duplicate order_id",
+      "metric": 0
+    },
+    {
+      "check": "unique_fact_items_pk",
+      "status": "PASS",
+      "details": "Zero duplicate (order_id, order_item_id)",
+      "metric": 0
+    },
+    {
+      "check": "unique_dim_customer_pk",
+      "status": "PASS",
+      "details": "Zero duplicate customer_id",
+      "metric": null
+    },
+    {
+      "check": "unique_dim_product_pk",
+      "status": "PASS",
+      "details": "Zero duplicate product_id",
+      "metric": null
+    },
+    {
+      "check": "unique_dim_seller_pk",
+      "status": "PASS",
+      "details": "Zero duplicate seller_id",
+      "metric": null
+    },
+    {
+      "check": "non_negative_price",
+      "status": "PASS",
+      "details": "All prices >= 0",
+      "metric": null
+    },
+    {
+      "check": "non_negative_freight",
+      "status": "PASS",
+      "details": "All freight >= 0",
+      "metric": null
+    },
+    {
+      "check": "valid_review_scores",
+      "status": "PASS",
+      "details": "All review scores in [1, 5]",
+      "metric": null
+    },
+    {
+      "check": "fk_items_to_orders",
+      "status": "PASS",
+      "details": "All items link to fact_orders",
+      "metric": null
+    },
+    {
+      "check": "fk_items_to_products",
+      "status": "PASS",
+      "details": "All items link to dim_product",
+      "metric": null
+    },
+    {
+      "check": "delivered_date_completeness",
+      "status": "PASS",
+      "details": "Delivered missing date < 0.1%",
+      "metric": 0.0083
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw & large generated binary data (reproducible via pipeline)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.duckdb
+
+# Keep small audit JSONs committed for transparency
+!data/processed/dq_report.json
+!data/processed/reconciliation.json
+!data/processed/ml_metrics.json
+
+# Large binary Power BI workbook (commit .pbip / theme / DAX instead)
+*.pbix
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env

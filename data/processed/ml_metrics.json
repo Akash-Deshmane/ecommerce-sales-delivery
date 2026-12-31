@@ -1,0 +1,11 @@
+{
+  "model_type": "L2 LogisticRegression (pure-NumPy fallback)",
+  "train_rows": 77176,
+  "test_rows": 19294,
+  "holdout_roc_auc": 0.7019,
+  "holdout_pr_auc": 0.1066,
+  "alert_threshold_top20pct": 0.1796,
+  "baseline_test_late_rate_pct": 5.29,
+  "high_risk_bucket_late_rate_pct": 8.58,
+  "precision_lift_x": 1.62
+}

@@ -1,0 +1,12 @@
+{
+  "python_delivered_orders": 96470,
+  "sql_delivered_orders": 96470,
+  "python_delivered_gmv": 13220248.93,
+  "sql_delivered_gmv": 13220248.93,
+  "gmv_diff": 0.0,
+  "python_late_pct": 8.11,
+  "sql_late_pct": 8.11,
+  "python_avg_review": 4.16,
+  "sql_avg_review": 4.16,
+  "all_matched": true
+}

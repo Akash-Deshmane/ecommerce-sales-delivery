@@ -1,0 +1,120 @@
+// ============================================================================
+// E-Commerce Sales & Delivery Analytics — Power BI DAX Measures
+// Exact measures reconciled against Python (pandas) & DuckDB SQL.
+// ============================================================================
+
+// [Sales]
+Total Orders =
+CALCULATE(
+    DISTINCTCOUNT(fact_orders[order_id]),
+    fact_orders[order_status] = "delivered",
+    NOT ISBLANK(fact_orders[is_late])
+)
+
+Total GMV =
+CALCULATE(
+    SUM(fact_order_items[price]),
+    fact_order_items[order_status] = "delivered",
+    KEEPFILTERS(NOT ISBLANK(fact_order_items[is_late]))
+)
+
+Revenue at Risk =
+CALCULATE(
+    SUM(fact_order_items[price]),
+    fact_order_items[order_status] = "delivered",
+    fact_order_items[is_late] = 1
+)
+
+GMV MoM % =
+VAR Prev = CALCULATE([Total GMV], DATEADD(dim_date[date], -1, MONTH))
+RETURN DIVIDE([Total GMV] - Prev, Prev)
+
+// [Delivery SLA]
+Late Orders =
+CALCULATE(
+    DISTINCTCOUNT(fact_orders[order_id]),
+    fact_orders[order_status] = "delivered",
+    fact_orders[is_late] = 1
+)
+
+Late Delivery Rate % = DIVIDE([Late Orders], [Total Orders])
+
+Avg Seller Dispatch Days =
+CALCULATE(
+    AVERAGE(fact_orders[seller_dispatch_days]),
+    fact_orders[order_status] = "delivered",
+    KEEPFILTERS(NOT ISBLANK(fact_orders[is_late]))
+)
+
+Avg Carrier Transit Days =
+CALCULATE(
+    AVERAGE(fact_orders[carrier_transit_days]),
+    fact_orders[order_status] = "delivered",
+    KEEPFILTERS(NOT ISBLANK(fact_orders[is_late]))
+)
+
+// [Reviews & Category-Safe Quadrant Metrics]
+Avg Review Score =
+CALCULATE(
+    AVERAGE(fact_orders[review_score]),
+    fact_orders[order_status] = "delivered",
+    KEEPFILTERS(NOT ISBLANK(fact_orders[is_late]))
+)
+
+Category Orders =
+CALCULATE(
+    DISTINCTCOUNT(fact_order_items[order_id]),
+    fact_order_items[order_status] = "delivered",
+    NOT ISBLANK(fact_order_items[is_late])
+)
+
+Category Late Rate % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(fact_order_items[order_id]),
+        fact_order_items[order_status] = "delivered",
+        fact_order_items[is_late] = 1
+    ),
+    CALCULATE(
+        DISTINCTCOUNT(fact_order_items[order_id]),
+        fact_order_items[order_status] = "delivered",
+        NOT ISBLANK(fact_order_items[is_late])
+    )
+)
+
+Category Avg Review =
+CALCULATE(
+    AVERAGE(fact_order_items[review_score]),
+    fact_order_items[order_status] = "delivered",
+    KEEPFILTERS(NOT ISBLANK(fact_order_items[is_late]))
+)
+
+// [90-Day Repeat Purchase Impact]
+Repeat Rate 90d (On-Time) =
+CALCULATE(
+    AVERAGE(customer_repeat_impact[repeated_90d]),
+    customer_repeat_impact[first_order_late] = 0
+)
+
+Repeat Rate 90d (Late) =
+CALCULATE(
+    AVERAGE(customer_repeat_impact[repeated_90d]),
+    customer_repeat_impact[first_order_late] = 1
+)
+
+// [What-If SLA Simulator — Numeric Range Parameter 'SLA Reduction %' (0 to 0.50, step 0.05)]
+Late Review Penalty =
+VAR OnTimeRev =
+    CALCULATE(AVERAGE(fact_orders[review_score]), fact_orders[order_status] = "delivered", fact_orders[is_late] = 0)
+VAR LateRev =
+    CALCULATE(AVERAGE(fact_orders[review_score]), fact_orders[order_status] = "delivered", fact_orders[is_late] = 1)
+RETURN OnTimeRev - LateRev
+
+Orders Saved (What-If) =
+ROUND([Late Orders] * 'SLA Reduction %'[SLA Reduction % Value], 0)
+
+Protected GMV (What-If) =
+[Revenue at Risk] * 'SLA Reduction %'[SLA Reduction % Value]
+
+Projected Review Lift (What-If) =
+DIVIDE([Orders Saved (What-If)], [Total Orders]) * [Late Review Penalty]
