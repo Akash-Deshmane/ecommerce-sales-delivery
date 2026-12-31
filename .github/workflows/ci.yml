@@ -1,0 +1,34 @@
+name: Repository Quality Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax-check all Python modules
+        run: python -m compileall src app
+
+      - name: Verify committed DQ, Reconciliation & ML audit JSON contracts
+        run: |
+          python -c "
+          import json
+          dq = json.load(open('data/processed/dq_report.json'))
+          rec = json.load(open('data/processed/reconciliation.json'))
+          ml = json.load(open('data/processed/ml_metrics.json'))
+          assert dq['overall_status'] == 'PASS', 'DQ report failed'
+          assert rec['all_matched'] is True, 'Reconciliation mismatch'
+          assert ml['holdout_roc_auc'] >= 0.65, 'ROC-AUC below threshold'
+          print('All audit contracts PASS:', dq['delivered_orders'], 'orders | AUC:', ml['holdout_roc_auc'])
+          "

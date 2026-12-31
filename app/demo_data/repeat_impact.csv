@@ -1,0 +1,11 @@
+customer_region,first_order_late,customers,repeat_90d_sum
+Center-West,0.0,5014,113
+Center-West,1.0,434,10
+North,0.0,1573,27
+North,1.0,168,1
+Northeast,0.0,7538,131
+Northeast,1.0,1269,22
+South,0.0,12428,233
+South,1.0,950,21
+Southeast,0.0,59195,1263
+Southeast,1.0,4781,86

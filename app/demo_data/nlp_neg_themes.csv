@@ -1,0 +1,31 @@
+review_aspect,customer_region,count
+Customer Service / Refund,Center-West,41
+Customer Service / Refund,North,12
+Customer Service / Refund,Northeast,67
+Customer Service / Refund,South,75
+Customer Service / Refund,Southeast,469
+Damaged / Defective,Center-West,30
+Damaged / Defective,North,8
+Damaged / Defective,Northeast,47
+Damaged / Defective,South,66
+Damaged / Defective,Southeast,378
+Late / Non-Delivery,Center-West,134
+Late / Non-Delivery,North,54
+Late / Non-Delivery,Northeast,398
+Late / Non-Delivery,South,303
+Late / Non-Delivery,Southeast,1573
+Other / General,Center-West,361
+Other / General,North,135
+Other / General,Northeast,705
+Other / General,South,801
+Other / General,Southeast,4026
+Product Quality,Center-West,29
+Product Quality,North,8
+Product Quality,Northeast,65
+Product Quality,South,72
+Product Quality,Southeast,423
+Wrong / Missing Item,Center-West,36
+Wrong / Missing Item,North,11
+Wrong / Missing Item,Northeast,47
+Wrong / Missing Item,South,62
+Wrong / Missing Item,Southeast,402

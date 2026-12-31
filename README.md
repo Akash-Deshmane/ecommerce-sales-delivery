@@ -110,7 +110,7 @@ ecommerce-sales-delivery/
 
 1. **Clone & install dependencies:**
    ```bash
-   git clone https://github.com/<your-username>/ecommerce-sales-delivery.git
+   git clone https://github.com/Akash-Deshmane/ecommerce-sales-delivery.git
    cd ecommerce-sales-delivery
    python -m venv .venv
    .venv\Scripts\activate      # Windows (macOS/Linux: source .venv/bin/activate)
@@ -129,6 +129,16 @@ ecommerce-sales-delivery/
    ```
 4. **Open in Power BI:**  
    Load the 9 processed CSVs from `data/processed/` plus `dq_report.json`, apply `powerbi/theme_ecommerce.json`, wire the star-schema relationships, and paste the measures from `powerbi/dax_measures.dax`.
+5. **Run the Interactive Streamlit Companion App (free browser demo):**
+   ```bash
+   streamlit run app/streamlit_app.py
+   ```
+   Powered by compact, real Olist summary CSVs in `app/demo_data/` (~41 KB total) for instant cold start on [Streamlit Community Cloud](https://share.streamlit.io).
+
+---
+
+## CI Quality Checks
+Every push runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml), syntax-checking all Python modules and verifying that `dq_report.json` (`PASS`), `reconciliation.json` (`all_matched: true`), and `ml_metrics.json` (`ROC-AUC >= 0.65`) stay green.
 
 ---
 
